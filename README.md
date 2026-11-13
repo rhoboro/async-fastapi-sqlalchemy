@@ -15,13 +15,13 @@ This project uses [uv](https://docs.astral.sh/uv/).
 ## Install dependencies
 
 ```shell
-$ uv sync --frozen
+uv sync --frozen
 ```
 
 ## Setup a database and create tables
 
 ```shell
-$ docker run -d --name db \
+docker run -d --name db \
   -e POSTGRES_PASSWORD=password \
   -e PGDATA=/var/lib/postgresql/data/pgdata \
   -v pgdata:/var/lib/postgresql/data/pgdata \
@@ -29,7 +29,7 @@ $ docker run -d --name db \
   postgres:18.3-alpine
 
 # If your database host is not localhost, edit `DB_URI` in `app/config/local.env`.
-$ APP_CONFIG_FILE=local uv run alembic upgrade head
+APP_CONFIG_FILE=local uv run alembic upgrade head
 INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
 INFO  [alembic.runtime.migration] Will assume transactional DDL.
 INFO  [alembic.runtime.migration] Running upgrade  -> a8483365f505, initial_empty
@@ -39,7 +39,7 @@ INFO  [alembic.runtime.migration] Running upgrade a8483365f505 -> 24104b6e1e0c, 
 ## Run
 
 ```shell
-$ APP_CONFIG_FILE=local uv run fastapi dev
+APP_CONFIG_FILE=local uv run fastapi dev
 INFO:     Will watch for changes in these directories: ['/Users/rhoboro/go/src/github.com/rhoboro/async-fastapi-sqlalchemy/app']
 INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
 INFO:     Started reloader process [49448] using WatchFiles
@@ -93,19 +93,19 @@ INFO:     Application startup complete.
 ## Test
 
 ```shell
-$ uv sync --frozen --group testing
-$ uv run ruff format
-$ uv run ruff check
-$ uv run mypy
-$ uv run pytest
+uv sync --frozen --group testing
+uv run ruff format
+uv run ruff check
+uv run mypy
+uv run pytest
 ```
 
 ## Cleanup
 
 ```shell
-$ docker stop db
-$ docker rm db
-$ docker volume rm pgdata
+docker stop db
+docker rm db
+docker volume rm pgdata
 ```
 
 # Run with docker compose
@@ -114,28 +114,28 @@ After start-up, you can access [localhost:8000/docs](http://localhost:8000/docs)
 
 ```shell
 # Rewrite `localhost` to `db` in app/config/test.env
-$ docker compose up
+docker compose up
 ```
 
 ## Setup a database and create tables
 
 ```shell
-$ docker compose exec app uv run alembic upgrade head
+docker compose exec app uv run alembic upgrade head
 ```
 
 ## Test
 
 
 ```shell
-$ docker compose exec app uv sync --frozen --group testing
-$ docker compose exec app uv run ruff format
-$ docker compose exec app uv run ruff check
-$ docker compose exec app uv run mypy
-$ docker compose exec app uv run pytest
+docker compose exec app uv sync --frozen --group testing
+docker compose exec app uv run ruff format
+docker compose exec app uv run ruff check
+docker compose exec app uv run mypy
+docker compose exec app uv run pytest
 ```
 
 ## Cleanup
 
 ```shell
-$ docker compose down -v
+docker compose down -v
 ```
