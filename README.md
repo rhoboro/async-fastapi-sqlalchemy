@@ -96,7 +96,7 @@ INFO:     Application startup complete.
 uv sync --frozen --group testing
 uv run ruff format
 uv run ruff check
-uv run mypy
+uv run ty check
 uv run pytest
 ```
 
@@ -130,7 +130,7 @@ docker compose exec app uv run alembic upgrade head
 docker compose exec app uv sync --frozen --group testing
 docker compose exec app uv run ruff format
 docker compose exec app uv run ruff check
-docker compose exec app uv run mypy
+docker compose exec app uv run ty check
 docker compose exec app uv run pytest
 ```
 
